@@ -1,0 +1,14 @@
+{
+  "name": "roomrelay-library-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Unit tests for selected AT00CK37-3004 utilities used by the RoomRelay student accommodation application",
+  "scripts": {
+    "test": "node --test",
+    "coverage": "c8 --reporter=text --reporter=lcov node --test"
+  },
+  "devDependencies": {
+    "c8": "^10.1.3"
+  }
+}

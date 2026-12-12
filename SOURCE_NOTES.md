@@ -1,0 +1,1 @@
+Selected source files are copied from the upstream AT00CK37-3004 repository for testing. Preserve the upstream LICENSE and attribution when publishing the test repository.\n
