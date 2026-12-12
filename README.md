@@ -1,4 +1,4 @@
-[![Coverage Status](https://coveralls.io/repos/github/Prashant883883/RoomRelay-Utility-Tests/badge.svg?branch=main)](https://coveralls.io/github/Prashant883883/RoomRelay-Utility-Tests?branch=main)
+[![Coverage Status](https://coveralls.io/repos/github/Prashant883883/RoomRelay-Utility-Tests/badge.svg?branch=main&refresh=20261212)](https://coveralls.io/github/Prashant883883/RoomRelay-Utility-Tests?branch=main)
 
 # RoomRelay – Utility Library Testing
 
