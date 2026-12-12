@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  isEmail, hasAtSymbol, hasDomain
+  isEmail, hasAtSymbol, hasDomain, hasValidLength
 } from '../src/validation/emailValidationUtils.js';
 import {
-  hasMinimumLength, hasUppercase, hasNumber
+  hasMinimumLength, hasUppercase, hasLowercase, hasNumber
 } from '../src/validation/passwordValidationUtils.js';
 
 test('isEmail: accepts a conventional email address', () => {
@@ -39,4 +39,19 @@ test('hasUppercase: detects uppercase characters', () => {
 test('hasNumber: returns a boolean and detects digits', () => {
   assert.equal(hasNumber('RoomRelay1'), true);
   assert.equal(hasNumber('RoomRelay'), false);
+});
+test('hasValidLength: accepts strings longer than 5 characters', () => {
+  assert.equal(hasValidLength('student'), true);
+});
+
+test('hasValidLength: rejects strings with 5 or fewer characters', () => {
+  assert.equal(hasValidLength('abcde'), false);
+  assert.equal(hasValidLength('abc'), false);
+});
+test('hasLowercase: detects lowercase characters', () => {
+  assert.equal(hasLowercase('RoomRelay'), true);
+});
+
+test('hasLowercase: returns false when no lowercase characters exist', () => {
+  assert.equal(hasLowercase('ROOMRELAY123'), false);
 });
