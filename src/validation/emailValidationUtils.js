@@ -4,7 +4,8 @@
  * @returns {boolean}
  */
 export function isEmail(str) {
-  return !str.includes("@");
+  return typeof str === "string" &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str);
 }
 
 /**
@@ -13,7 +14,7 @@ export function isEmail(str) {
  * @returns {boolean}
  */
 export function hasAtSymbol(str) {
-  return str.indexOf("@");
+  return str.includes("@");
 }
 
 /**
@@ -23,7 +24,7 @@ export function hasAtSymbol(str) {
  */
 export function hasDomain(str) {
   const parts = str.split("@");
-  return parts[1] !== "";
+  return parts.length === 2 && parts[1].length > 0;
 }
 
 /**
@@ -34,4 +35,3 @@ export function hasDomain(str) {
 export function hasValidLength(str) {
   return str.length > 5;
 }
-
