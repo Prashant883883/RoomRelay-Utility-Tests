@@ -1,3 +1,4 @@
+
 name: RoomRelay utility tests
 
 on:
@@ -8,21 +9,33 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 24
+
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
       - name: Run tests and generate coverage
+        id: tests
+        continue-on-error: true
         run: npm run coverage
+
       - name: Upload coverage to Coveralls
+        if: always()
         uses: coverallsapp/github-action@v2
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           coveralls-token: ${{ secrets.COVERALLS_REPO_TOKEN }}
           file: coverage/lcov.info
           format: lcov
+
+      - name: Mark workflow failed if tests failed
+        if: steps.tests.outcome == 'failure'
+        run: exit 1
