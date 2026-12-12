@@ -1,84 +1,327 @@
 [![Coverage Status](https://coveralls.io/repos/github/Prashant883883/RoomRelay-Utility-Tests/badge.svg?branch=main)](https://coveralls.io/github/Prashant883883/RoomRelay-Utility-Tests?branch=main)
 
-# RoomRelay – Utility Library Tests
+# RoomRelay – Utility Library Testing
 
-This repository contains selected source files and unit tests from the AT00CK37-3004 JavaScript utility library. The imaginary application used to prioritize functions is **RoomRelay**, a student accommodation listing and room-swapping platform.
+## 1. Project Overview
 
-## Scope and application requirements
+This repository contains selected source files and unit tests from the AT00CK37-3004 JavaScript utility library.
 
-RoomRelay needs account input validation and date handling for listing availability and move-in dates. The tests therefore focus on validation and date comparison utilities rather than attempting to test the entire library.
+The imaginary application used for this testing project is **RoomRelay**, a student accommodation listing and room-swapping platform.
 
-## MoSCoW prioritization
+The purpose of this project is to identify important utility functions for RoomRelay, prioritise them, implement unit tests, identify potential defects, and evaluate the reliability of the selected functions.
 
-- **Must have:** `validation/emailValidationUtils.js`, `validation/passwordValidationUtils.js`, `dates/compareDateUtils.js`. Account creation and listing date checks depend directly on these behaviours.
-- **Should have:** object, array, collection and string utilities. These support listing search, profile handling and display, but are not the first release's critical validation/date path.
-- **Could have:** conversion, mathematics and general logic utilities. They may support later features such as price conversions or advanced filters.
-- **Won't have in this test scope:** miscellaneous utilities unrelated to the selected RoomRelay workflows. This means excluded from the current test scope, not necessarily useless.
+The project also demonstrates automated testing, GitHub version control, continuous integration using GitHub Actions, and code coverage monitoring using Coveralls.
 
-## Ten selected functions
+## 2. Application Requirements and Testing Scope
 
-1. `isEmail`
-2. `hasAtSymbol`
-3. `hasDomain`
-4. `hasMinimumLength`
-5. `hasUppercase`
-6. `hasNumber`
-7. `isBefore`
-8. `isAfter`
-9. `isSameDay`
-10. `differenceInDays`
+RoomRelay requires reliable account input validation and date handling for accommodation listings, availability periods, and move-in dates.
 
-Tests include valid and invalid input, exact minimum length, same-weekday/different-date handling, and positive/negative date differences. Test expectations follow the functions' documented intent and the RoomRelay use cases.
+For this reason, the testing focuses on two main areas:
 
-## Run locally
+- Email and password validation.
+- Date comparison and day difference calculations.
 
-Requires Node.js 24 and npm.
+Instead of testing the entire utility library, ten functions were selected based on their relevance to the application's requirements.
+
+Three source files were selected:
+
+- `src/validation/emailValidationUtils.js`
+- `src/validation/passwordValidationUtils.js`
+- `src/dates/compareDateUtils.js`
+
+## 3. MoSCoW Prioritisation
+
+The MoSCoW method was used to prioritise the utility library files according to their importance for RoomRelay.
+
+### Must Have
+
+- Email validation utilities.
+- Password validation utilities.
+- Date comparison utilities.
+
+These functions are important for account creation and handling accommodation availability and move-in dates.
+
+### Should Have
+
+- Object utilities.
+- Array utilities.
+- Collection utilities.
+- String utilities.
+
+These functions can support listing search, profile management, and displaying accommodation information.
+
+### Could Have
+
+- Conversion utilities.
+- Mathematics utilities.
+- General logic utilities.
+
+These may support additional features in future versions, such as price conversions and advanced filtering.
+
+### Won't Have in the Current Testing Scope
+
+- Miscellaneous utilities unrelated to the selected RoomRelay workflows.
+
+These functions are excluded from the current testing scope, but this does not mean they are unnecessary for every possible application.
+
+## 4. Selected Functions
+
+Ten functions were selected for unit testing.
+
+| No. | Function | Source file |
+|---:|---|---|
+| 1 | `isEmail()` | emailValidationUtils.js |
+| 2 | `hasAtSymbol()` | emailValidationUtils.js |
+| 3 | `hasDomain()` | emailValidationUtils.js |
+| 4 | `hasMinimumLength()` | passwordValidationUtils.js |
+| 5 | `hasUppercase()` | passwordValidationUtils.js |
+| 6 | `hasNumber()` | passwordValidationUtils.js |
+| 7 | `isBefore()` | compareDateUtils.js |
+| 8 | `isAfter()` | compareDateUtils.js |
+| 9 | `isSameDay()` | compareDateUtils.js |
+| 10 | `differenceInDays()` | compareDateUtils.js |
+
+The tests cover valid and invalid input, Boolean return values, minimum password length, calendar date comparisons, and positive and negative day differences.
+
+## 5. Testing Approach
+
+The project uses the built-in Node.js testing framework, `node:test`, together with Node.js assertion utilities.
+
+The test files are:
+
+- `test/validation.test.js`
+- `test/dates.test.js`
+
+The tests check whether the selected functions behave according to their documented purpose and the requirements of RoomRelay.
+
+Examples of tested scenarios include:
+
+- Accepting a conventional email address.
+- Rejecting an email address without an @ symbol.
+- Checking whether a domain is present.
+- Accepting a password exactly at the minimum required length.
+- Detecting uppercase letters and numeric characters.
+- Comparing earlier and later dates.
+- Checking whether two dates belong to the same calendar day.
+- Calculating positive and negative differences between dates.
+
+A total of 16 automated test cases were implemented.
+
+## 6. Defects Identified and Reported
+
+During the initial testing of the original source implementation, the test suite produced:
+
+- 5 passing tests.
+- 11 failing tests.
+
+Investigation identified eight defects in the selected utility functions. Each identified defect was documented in a separate GitHub Issue.
+
+The reported defects were:
+
+1. `isEmail()` incorrectly rejected conventional valid email addresses.
+2. `hasAtSymbol()` returned a numeric index instead of a Boolean value.
+3. `hasDomain()` incorrectly accepted an address without an @ symbol.
+4. `hasMinimumLength()` required one additional character beyond the specified minimum.
+5. `hasNumber()` returned a match array instead of a Boolean value.
+6. `isBefore()` used the wrong comparison operator.
+7. `isSameDay()` compared weekdays instead of actual calendar dates.
+8. `differenceInDays()` used an incorrect calculation when converting milliseconds into days.
+
+All eight issues were reported through the repository's GitHub Issues section.
+
+## 7. Bug Corrections
+
+After documenting the defects, the corresponding functions were corrected in the copied source files in this repository.
+
+The corrections included:
+
+- Improving the basic email format validation.
+- Returning Boolean values from email and password validation checks.
+- Correcting the minimum password length comparison.
+- Correcting the date comparison operator.
+- Comparing year, month, and day when checking whether dates are the same.
+- Correcting the milliseconds-to-days calculation.
+
+The original source repository was not modified. The corrected implementations are maintained in this testing repository.
+
+After applying the corrections, the complete test suite was executed again.
+
+All 16 tests passed.
+
+## 8. Test Results
+
+The final local test execution produced the following results:
+
+| Metric | Result |
+|---|---:|
+| Total tests | 16 |
+| Passed | 16 |
+| Failed | 0 |
+| Skipped | 0 |
+| Pass rate | 100% |
+
+The test results demonstrate that all implemented test cases pass against the corrected source files.
+
+## 9. Code Coverage
+
+The project uses the `c8` coverage tool to measure how much of the source code is executed during testing.
+
+The final local coverage report showed:
+
+| Coverage metric | Result |
+|---|---:|
+| Statement coverage | 96.52% |
+| Branch coverage | 100% |
+| Function coverage | 83.33% |
+| Line coverage | 96.52% |
+
+All three selected source files were included in the coverage report.
+
+The date utility file achieved 100% coverage across all reported metrics.
+
+Some functions were not covered by the current test suite, including `hasLowercase()` and `hasValidLength()`. These functions were outside the selected ten-function testing scope.
+
+The Coveralls dashboard also displays an aggregate coverage figure of approximately 96.90%, rounded to 97%. This is distinct from the local line and statement coverage figures.
+
+Coverage results indicate how much code was executed during testing. High coverage alone does not prove that every possible input or behaviour is correct.
+
+## 10. GitHub Actions and Continuous Integration
+
+GitHub Actions was configured to automate the testing process.
+
+The workflow configuration is located at:
+
+`.github/workflows/ci.yml`
+
+The workflow runs automatically when changes are pushed to the `main` branch. It can also be started manually.
+
+The workflow performs the following steps:
+
+1. Checks out the repository.
+2. Sets up Node.js.
+3. Installs project dependencies.
+4. Runs the automated test suite.
+5. Generates the LCOV coverage report.
+6. Uploads coverage information to Coveralls.
+7. Reports a failed workflow if the tests fail.
+
+The workflow was successfully executed after the source code corrections were committed.
+
+The latest GitHub Actions run completed successfully.
+
+## 11. Coveralls Integration
+
+Coveralls was integrated with the GitHub repository to monitor code coverage.
+
+The coverage badge is displayed at the top of this README.
+
+The Coveralls dashboard provides information about:
+
+- Overall coverage.
+- Line coverage.
+- Branch coverage.
+- Newly added or modified lines.
+- Coverage history across builds.
+
+The latest report was successfully uploaded following the corrected source code commit.
+
+Coveralls dashboard:
+
+https://coveralls.io/github/Prashant883883/RoomRelay-Utility-Tests
+
+## 12. Repository Structure
+
+The repository is organised as follows:
+
+```text
+RoomRelay-Utility-Tests/
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── src/
+│   ├── dates/
+│   │   └── compareDateUtils.js
+│   │
+│   └── validation/
+│       ├── emailValidationUtils.js
+│       └── passwordValidationUtils.js
+│
+├── test/
+│   ├── dates.test.js
+│   └── validation.test.js
+│
+├── .gitignore
+├── ISSUES_TO_VERIFY.md
+├── README.md
+├── SOURCE_NOTES.md
+├── package.json
+└── package-lock.json
+```
+
+## 13. Running the Tests Locally
+
+The project requires Node.js 24 and npm.
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Prashant883883/RoomRelay-Utility-Tests.git
+```
+
+Navigate into the project directory:
+
+```bash
+cd RoomRelay-Utility-Tests
+```
+
+Install the dependencies:
 
 ```bash
 npm ci
+```
+
+Run the unit tests:
+
+```bash
 npm test
+```
+
+Generate the coverage report:
+
+```bash
 npm run coverage
 ```
 
-## GitHub Actions and Coveralls
+## 14. Production Readiness Considerations
 
-The workflow at `.github/workflows/ci.yml` runs on pushes to `main` and can also be started manually. It installs dependencies, runs the test suite, generates an LCOV coverage report, and submits it to Coveralls.
+The selected utility functions are important for RoomRelay's account validation and date handling.
 
-After creating the GitHub repository:
-1. Add this project to Coveralls.
-2. In GitHub, open **Settings → Secrets and variables → Actions**.
-3. Add a repository secret named `COVERALLS_REPO_TOKEN` using the token provided by Coveralls.
-4. Never commit the token or any `.env` file.
-5. Push to `main`, then verify the Actions run and Coveralls report.
-6. Add the Coveralls badge URL supplied by Coveralls to this README.
+The initial tests revealed eight defects that could affect these application workflows. These defects were documented, corrected in the copied source files, and verified using the automated test suite.
 
-## Defects identified and corrections
+The final test execution achieved 16 passing tests and 96.52% local line coverage.
 
-Initial testing of the original source implementation produced 5 passing tests and 11 failing tests.
+However, these results only apply to the selected functions and implemented test cases. The entire utility library has not been tested, and additional testing would be needed before relying on the library in a production application.
 
-The investigation identified eight defects in the selected utility functions. Each defect was documented in a GitHub Issue before corrections were made to the copied source files in this repository.
+Potential future improvements include:
 
-The corrections addressed:
-- Incorrect email validation.
-- Incorrect return types in email and password validation functions.
-- Incorrect minimum password length comparison.
-- Incorrect date comparison logic.
-- Incorrect same-day comparison.
-- Incorrect conversion of milliseconds into days.
+- Adding more edge-case tests.
+- Testing invalid and unusual date inputs.
+- Testing additional validation scenarios.
+- Expanding coverage to other important utility modules.
+- Performing integration testing with actual RoomRelay application workflows.
 
-After applying the corrections, all 16 automated tests passed.
+## 15. Repository
 
-The original source repository was not modified. The corrected files are maintained in this testing repository.
+**GitHub repository:**
 
-## Coverage limitations
+https://github.com/Prashant883883/RoomRelay-Utility-Tests
 
-The final coverage report shows:
-- 96.52% statement coverage.
-- 96.52% line coverage.
-- 100% branch coverage.
-- 83.33% function coverage.
+**Coveralls dashboard:**
 
-Some functions in the selected source files are not covered by the current test suite. In particular, `hasLowercase()` and `hasValidLength()` were outside the ten-function testing scope.
-## Repository hygiene
+https://coveralls.io/github/Prashant883883/RoomRelay-Utility-Tests
 
-`node_modules`, coverage output, `.env`, logs and macOS `.DS_Store` files are excluded through `.gitignore`.
+**Project:** RoomRelay – Utility Library Testing
+
+**Application:** Student accommodation listing and room-swapping platform
