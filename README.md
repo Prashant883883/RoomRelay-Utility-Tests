@@ -1,3 +1,5 @@
+[![Coverage Status](https://coveralls.io/repos/github/Prashant883883/RoomRelay-Utility-Tests/badge.svg?branch=main)](https://coveralls.io/github/Prashant883883/RoomRelay-Utility-Tests?branch=main)
+
 # RoomRelay – Utility Library Tests
 
 This repository contains selected source files and unit tests from the AT00CK37-3004 JavaScript utility library. The imaginary application used to prioritize functions is **RoomRelay**, a student accommodation listing and room-swapping platform.
