@@ -52,10 +52,33 @@ After creating the GitHub repository:
 5. Push to `main`, then verify the Actions run and Coveralls report.
 6. Add the Coveralls badge URL supplied by Coveralls to this README.
 
-## Known limitations
+## Defects identified and corrections
 
-The tests intentionally include assertions for expected documented behaviour. Some may fail against the original source because the source implementation appears inconsistent with its JSDoc contracts. Failures must be investigated, reproduced, and recorded as GitHub issues before drawing conclusions. Do not silently change the library implementation in this test repository.
+Initial testing of the original source implementation produced 5 passing tests and 11 failing tests.
 
+The investigation identified eight defects in the selected utility functions. Each defect was documented in a GitHub Issue before corrections were made to the copied source files in this repository.
+
+The corrections addressed:
+- Incorrect email validation.
+- Incorrect return types in email and password validation functions.
+- Incorrect minimum password length comparison.
+- Incorrect date comparison logic.
+- Incorrect same-day comparison.
+- Incorrect conversion of milliseconds into days.
+
+After applying the corrections, all 16 automated tests passed.
+
+The original source repository was not modified. The corrected files are maintained in this testing repository.
+
+## Coverage limitations
+
+The final coverage report shows:
+- 96.52% statement coverage.
+- 96.52% line coverage.
+- 100% branch coverage.
+- 83.33% function coverage.
+
+Some functions in the selected source files are not covered by the current test suite. In particular, `hasLowercase()` and `hasValidLength()` were outside the ten-function testing scope.
 ## Repository hygiene
 
 `node_modules`, coverage output, `.env`, logs and macOS `.DS_Store` files are excluded through `.gitignore`.
